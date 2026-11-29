@@ -15,7 +15,7 @@ This is a work in progress, and the roadmap below shows what is done and what is
 - [x] Project set up with Vite, React, TypeScript and Chakra UI
 - [x] Responsive photo gallery with title, description and tags for each piece
 - [x] Filter the gallery by tag
-- [ ] Click a photo to view it larger
+- [x] Click a photo to view it larger
 - [ ] Automated tests and a GitHub Actions workflow
 - [x] Deployed live
 - [ ] Backend API and database, with a password-protected page for adding new pieces
