@@ -28,4 +28,4 @@ def list_work(work_id: str) -> dict:
     for work in WORKS:
         if work.id == work_id:
             return work
-    raise HTTPException(status_code=404, detail="Work not found")
+    raise HTTPException(status_code=404, detail=f"Work '{work_id}' not found")
