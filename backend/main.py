@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from schemas import Work
 
 from data import WORKS
@@ -20,3 +20,12 @@ def health() -> dict[str, str]:
 def list_works() -> list[Work]:
     """Return every crochet project."""
     return WORKS
+
+
+@app.get("/works/{work_id}", response_model=Work)
+def list_work(work_id: str) -> dict:
+    """Return a single crochet project using the project ID"""
+    for work in WORKS:
+        if work.id == work_id:
+            return work
+    raise HTTPException(status_code=404, detail="Work not found")
