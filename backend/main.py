@@ -1,4 +1,7 @@
-from fastapi import FastAPI, HTTPException
+from typing import Annotated
+
+from fastapi import FastAPI, HTTPException, Query
+from filtering_works import get_filtered_projects
 from schemas import Work
 
 from data import WORKS
@@ -16,10 +19,21 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.get("/works", response_model=list[Work])
-def list_works() -> list[Work]:
-    """Return every crochet project."""
-    return WORKS
+@app.get("/works")
+def list_works(
+    tag: Annotated[
+        list[str] | None,
+        Query(
+            description="Optional tag filters passed as repeated query parameters (?tag=a&tag=b). A project must include ALL specified tags.",
+            examples=[["paid", "amigurumi"]],
+        ),
+    ] = None,
+) -> list[Work]:
+    """Return crochet projects, optionally filtered by one or more tags."""
+    if tag is None:
+        return WORKS
+    else:
+        return get_filtered_projects(WORKS, tag)
 
 
 @app.get("/works/{work_id}", response_model=Work)
